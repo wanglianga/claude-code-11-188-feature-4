@@ -1,7 +1,25 @@
 {
-  "generatedAt": "2026-12-10T18:48:00.362Z",
+  "generatedAt": "2026-12-10T22:04:36.647Z",
   "siteDir": "site",
   "layout": [
+    {
+      "release": "R2",
+      "target": "",
+      "entry": "/",
+      "role": "根路径当前版入口"
+    },
+    {
+      "release": "R2",
+      "target": "directory",
+      "entry": "/directory/",
+      "role": "目录前缀迁移入口"
+    },
+    {
+      "release": "R2",
+      "target": "R2",
+      "entry": "/R2/",
+      "role": "当前版次二维码入口"
+    },
     {
       "release": "R1",
       "target": "R1",
@@ -15,18 +33,18 @@
       "mapFiles": [
         {
           "path": "assets/hours-BCzLuDYx.js.map",
-          "bytes": 687
+          "bytes": 709
         },
         {
           "path": "assets/hours-BzywsOJ-.js.map",
-          "bytes": 1712
+          "bytes": 1766
         },
         {
-          "path": "assets/index-1xexiUjG.js.map",
-          "bytes": 912414
+          "path": "assets/index-jU_J5h-6.js.map",
+          "bytes": 927558
         }
       ],
-      "publicBuildBytes": 217088,
+      "publicBuildBytes": 220405,
       "expectedHours": {
         "songqiao": "周一至周五 09:00–17:00",
         "hekou": "周一至周五 08:30–17:30",
@@ -46,25 +64,41 @@
       "mapFiles": [
         {
           "path": "assets/hours-BCzLuDYx.js.map",
-          "bytes": 687
+          "bytes": 709
         },
         {
           "path": "assets/hours-ByceMnIT.js.map",
-          "bytes": 1605
+          "bytes": 1657
         },
         {
-          "path": "assets/index-DK8Hk7qm.js.map",
-          "bytes": 938785
+          "path": "assets/index-Ci-eXIKx.js.map",
+          "bytes": 953929
         }
       ],
-      "publicBuildBytes": 241812,
+      "publicBuildBytes": 245129,
       "expectedHours": {
         "songqiao": "周一至周五 10:00–18:00",
         "hekou": "周一至周五 08:30–17:30",
         "qingshi": "周一至周五 09:00–16:30",
         "donggang": "周一至周五 10:00–18:00"
       },
-      "entries": []
+      "entries": [
+        {
+          "target": "",
+          "entry": "/",
+          "role": "根路径当前版入口"
+        },
+        {
+          "target": "directory",
+          "entry": "/directory/",
+          "role": "目录前缀迁移入口"
+        },
+        {
+          "target": "R2",
+          "entry": "/R2/",
+          "role": "当前版次二维码入口"
+        }
+      ]
     }
   },
   "securityScan": {
@@ -74,6 +108,6 @@
     "publicInternalSourceBytes": 0,
     "publicDebugMapBytes": 0
   },
-  "siteTotalBytes": 985362,
+  "siteTotalBytes": 998630,
   "siteFileCount": 44
 }

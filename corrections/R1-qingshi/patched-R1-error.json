@@ -2,15 +2,27 @@
   "id": "R1-qingshi-corrected-error",
   "release": "R1",
   "receipt": {
+    "v": 2,
+    "rel": "R1",
+    "ent": "root",
+    "area": "hours",
+    "outlet": "qingshi",
+    "ticket": "T-128859c731ea61d6",
+    "n": 1,
+    "at": "2026-12-10T22:05:23.053Z",
+    "msg": "资料暂时无法打开，请把本回执交柜台或转发社区群，工作人员可凭回执核对。"
+  },
+  "ticket": {
+    "ticket": "T-128859c731ea61d6",
     "release": "R1",
     "entryKind": "root",
     "area": "hours",
     "outletId": "qingshi",
-    "doorplate": "",
-    "address": "青石桥路 9 号",
-    "url": "http://127.0.0.1:8813/?hoursError=1#/store/qingshi",
-    "stack": "Error: [R1] Directory schedule unavailable for outlet qingshi\n    at a (http://127.0.0.1:8813/assets/hours-C70UbCM7.js:1:376)\n    at yt (http://127.0.0.1:8813/assets/index-Bl88wtuT.js:49:50983)",
-    "sequence": 651.8999999994412,
-    "capturedAt": "2026-12-10T18:45:25.493Z"
-  }
+    "sequence": 1,
+    "entryPath": "/",
+    "reproFlag": "hoursError",
+    "stack": "Error: [R1] Directory schedule unavailable for outlet qingshi\n    at a (http://127.0.0.1:8813/assets/hours-C70UbCM7.js:1:376)\n    at Ul (http://127.0.0.1:8813/assets/index-Dcgr6s68.js:49:52191)",
+    "capturedAt": "2026-12-10T22:05:23.053Z"
+  },
+  "stack": "Error: [R1] Directory schedule unavailable for outlet qingshi\n    at a (http://127.0.0.1:8813/assets/hours-C70UbCM7.js:1:376)\n    at Ul (http://127.0.0.1:8813/assets/index-Dcgr6s68.js:49:52191)"
 }

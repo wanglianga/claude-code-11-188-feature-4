@@ -1,0 +1,14 @@
+{
+  "ticket": "T-656105d9f477855b",
+  "release": "R2",
+  "entryKind": "directory",
+  "area": "hours",
+  "outletId": "hekou",
+  "sequence": 1,
+  "issueState": "issued",
+  "entryPath": "/directory/",
+  "reproFlag": "hoursError",
+  "reproUrl": "http://127.0.0.1:8137/directory/?hoursError=1#/store/hekou",
+  "stack": "Error: [R2] Directory schedule unavailable for outlet hekou\n    at a (http://127.0.0.1:8137/directory/assets/hours-ByceMnIT.js:1:365)\n    at U0 (http://127.0.0.1:8137/directory/assets/index-Ci-eXIKx.js:49:76945)",
+  "capturedAt": "2026-12-10T22:05:04.831Z"
+}

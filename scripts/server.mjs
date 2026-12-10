@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { spawn } from "node:child_process";
-import { resolveAgainstHeadquarters } from "./pack-io.mjs";
+import { evaluateAtHeadquarters, resolveAgainstHeadquarters } from "./pack-io.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HOST = process.env.HOST || "127.0.0.1";
@@ -235,28 +235,29 @@ const server = createServer(async (req, res) => {
         correction: readReportJson("correction-r1.json"),
         finalPack: readReportJson("final-pack-artifacts.json"),
         packBuild: readReportJson("pack-build.json"),
+        shiftAccounting: readReportJson("shift-pack-accounting.json"),
       });
     }
 
-    if (pathname === "/api/sample-errors" && method === "GET") {
-      const errorsDir = join(REPORTS_DIR, "errors");
-      const errors = [];
-      if (existsSync(errorsDir)) {
-        for (const name of readdirSync(errorsDir).filter((n) => n.endsWith(".json"))) {
-          const data = JSON.parse(readFileSync(join(errorsDir, name), "utf8"));
-          errors.push({
-            id: data.id ?? name,
-            release: data.release ?? data.receipt?.release ?? null,
-            text: JSON.stringify(data, null, 2),
-          });
-        }
+    if (pathname === "/api/public-receipts" && method === "GET") {
+      const path = join(REPORTS_DIR, "errors/public-receipts.json");
+      if (!existsSync(path)) return sendJson(res, 200, { receipts: [] });
+      return sendJson(res, 200, JSON.parse(readFileSync(path, "utf8")));
+    }
+
+    if (pathname === "/api/lookup-batch" && method === "POST") {
+      const body = await readBody(req);
+      if (!Array.isArray(body.texts) || !body.texts.every((t) => typeof t === "string")) {
+        return sendJson(res, 400, { ok: false, error: "缺少 texts 数组" });
       }
-      return sendJson(res, 200, { errors });
+      const verdicts = await evaluateAtHeadquarters(MAINT_DIR, body.texts);
+      return sendJson(res, 200, { ok: true, verdicts });
     }
 
     if (pathname === "/api/lookup" && method === "POST") {
       const body = await readBody(req);
       if (!body.text || typeof body.text !== "string") return sendJson(res, 400, { ok: false, error: "缺少 text" });
+      // 私有堆栈回查通道（维护员输入私有工单文本；公开回执请走 /api/lookup-batch）。
       const result = await resolveAgainstHeadquarters(MAINT_DIR, body.text);
       return sendJson(res, 200, { ok: true, result });
     }

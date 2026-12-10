@@ -1,6 +1,6 @@
 {
   "origin": "https://directory.example",
-  "generatedAt": "2026-12-10T18:47:55.444Z",
+  "generatedAt": "2026-12-10T22:04:29.278Z",
   "note": "path 为站点内路径（含哈希路由）；本地验收时与 ACCEPT_BASE_URL 拼接。",
   "codes": [
     {

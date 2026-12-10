@@ -16,6 +16,7 @@
     "build:duty": "vite build --config duty.vite.config.ts",
     "deploy:site": "node scripts/deploy-site.mjs",
     "build:packs": "node scripts/build-packs.mjs",
+    "issue-packs": "node scripts/issue-shift-packs.mjs",
     "build:all": "node scripts/build-all.mjs",
     "start": "node scripts/server.mjs",
     "accept": "node scripts/acceptance.mjs",

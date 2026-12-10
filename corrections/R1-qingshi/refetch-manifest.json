@@ -8,20 +8,20 @@
     "to": "周一至周五 09:00–17:00",
     "reason": "青石桥网点冬季接单时间延长半小时，仅更正旧版 R1 营业表中的一个网点；R2 与其他网点不动。"
   },
-  "generatedAt": "2026-12-10T18:45:23.086Z",
-  "refetchTotalBytes": 915101,
+  "generatedAt": "2026-12-10T22:05:20.875Z",
+  "refetchTotalBytes": 930302,
   "refetchFileCount": 4,
   "refetchFiles": [
     {
       "path": "repair-maintenance-R1/maps/hours-C70UbCM7.js.map",
-      "bytes": 1715,
-      "sha256": "7187520d5b51557799c62677375631a5de5194288fddd292951b706caaebe79a",
+      "bytes": 1769,
+      "sha256": "1e6e1595af6d2e7cb1a06af328deade89b8cf52591e45eee9b2ca75053e033e3",
       "reason": "R1 营业表数据更正后，专属营业表 chunk 哈希与 sourcemap 重新生成（含更正后的 sourcesContent）"
     },
     {
-      "path": "repair-maintenance-R1/maps/index-Bl88wtuT.js.map",
-      "bytes": 912456,
-      "sha256": "6e686d136f68c299db505570b2113bca308a4d511b3768b08bbdb9c05537051c",
+      "path": "repair-maintenance-R1/maps/index-Dcgr6s68.js.map",
+      "bytes": 927603,
+      "sha256": "5a536b6f3ed7d7c0d990c8b49991c1d6bf264eb73e109c0523a1780e4191b63f",
       "reason": "R1 入口 chunk 因引用新营业表 chunk 哈希而更名，其 sourcemap 须以新文件名提供，供新报错堆栈映射 App 帧"
     },
     {
@@ -33,12 +33,12 @@
     {
       "path": "repair-maintenance-R1/pack-manifest.update.json",
       "bytes": 259,
-      "sha256": "9a5a1a5fddd8d1889eec7dc730707480d50f7b1d24f0ac4dbb439dde2448b1ab",
+      "sha256": "debb094511bc5200400f1037d62d527f0965d7c3a0cb37408d9d7c48c01531af",
       "reason": "版次清单更新说明（新映射与旧映射并存的索引方式）"
     }
   ],
   "supersededBaselineMaps": [
     "hours-BzywsOJ-.js.map",
-    "index-1xexiUjG.js.map"
+    "index-jU_J5h-6.js.map"
   ]
 }

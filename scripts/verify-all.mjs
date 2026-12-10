@@ -79,14 +79,19 @@ const shutdown = () => {
 process.on("exit", shutdown);
 
 // 3-8) 验证阶段（即使某阶段失败也继续跑完，最后统一汇总）
-stage("发布验收（Playwright 全入口 + 报错定位 + 安全 + UI）", [
+stage("发布验收（真实浏览器交错入口 + 7 条故障 + 实际剪贴板 + 泄露检查 + UI）", [
   resolve(repoRoot, "scripts/acceptance.mjs"), "--base", BASE,
 ]);
+stage("两班两机柜台授权包发行（含撤权遗留与空电脑同授权）", [
+  resolve(repoRoot, "scripts/issue-shift-packs.mjs"),
+]);
+stage("两机断网三态演练（撤权/缺资料/补领沿用/结论一致）", [
+  resolve(repoRoot, "scripts/shift-drill.mjs"),
+]);
 stage("旧版 R1 单网点更正演练", [resolve(repoRoot, "scripts/correct-r1.mjs")]);
-stage("两种班次工单演练", [resolve(repoRoot, "scripts/shift-drill.mjs")]);
 stage("资料量计量", [resolve(repoRoot, "scripts/measure.mjs")]);
 stage("收尾打包（报告入包 + tar.gz）", [resolve(repoRoot, "scripts/finalize-packs.mjs")]);
-stage("值班台资料计量页浏览器验证", [
+stage("值班台授权与资料页浏览器验证", [
   resolve(repoRoot, "scripts/check-duty-materials.mjs"), "--base", BASE,
 ]);
 

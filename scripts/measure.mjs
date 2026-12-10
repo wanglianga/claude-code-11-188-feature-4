@@ -63,6 +63,9 @@ function categorizePack(release) {
     else if (rel === "serve-pack.mjs") add("离线启动工具（零依赖 Node）", f.size);
     else if (rel.startsWith("README")) add("离线查错说明", f.size);
     else if (rel === "SHA256SUMS") add("校验和清单", f.size);
+    else if (rel.startsWith("tickets/")) add("私有工单登记（含堆栈，维护回查用）", f.size);
+    else if (rel.startsWith("authorization/")) add("班次授权清单（权限闸门）", f.size);
+    else if (rel.startsWith("receipts/")) add("公开回执批次（公开件，零私有字段）", f.size);
     else if (rel.startsWith("errors/")) add("本版真实报错工单", f.size);
     else if (rel === "src/catalog/query.ts") add("两版共有查询模块源码", f.size, "版次识别/路由/二维码/回执");
     else if (rel === "data/outlets.json") add("两版共有网点资料", f.size);
@@ -101,6 +104,27 @@ const hqR1 = treeStats(R("maintenance/R1"));
 const hqR2 = treeStats(R("maintenance/R2"));
 const hqTarTotal = packs.reduce((s, p) => s + (p.packTarBytes ?? 0), 0);
 
+// 柜台班次授权包（断网交接件）计量
+const counterPackNames = ["counter-A-shift1", "counter-A-shift2", "counter-B-shift2"];
+const counterPacks = counterPackNames
+  .filter((name) => existsSync(R(`packs/${name}`)))
+  .map((name) => {
+    const stats = treeStats(R(`packs/${name}`));
+    const manifest = JSON.parse(readFileSync(R(`packs/${name}/pack-manifest.json`), "utf8"));
+    return {
+      name,
+      machine: manifest.machine,
+      shiftId: manifest.shiftId,
+      bytes: stats.bytes,
+      fileCount: stats.count,
+      ticketCount: (manifest.ticketFiles ?? []).length,
+      pendingCount: (manifest.pendingTickets ?? []).length,
+      mapCount: (manifest.mapFiles ?? []).length,
+      includedReleases: manifest.includedReleases,
+      tarBytes: tarSize(R(`packs/${name}.tar.gz`)),
+    };
+  });
+
 const sharedQueryFile = R("src/catalog/query.ts");
 const sharedQueryBytes = statSync(sharedQueryFile).size;
 const outletsBytes = statSync(R("data/outlets.json")).size;
@@ -121,6 +145,7 @@ const material = {
     refetch: "旧版 R1 更正一个网点后，柜台为恢复该版查错所须重新领用的变更文件字节合计",
   },
   packs,
+  counterPacks,
   hq: {
     maintenanceRoot: "maintenance/",
     totalBytes: maintenanceStats.bytes,
@@ -181,14 +206,22 @@ for (const p of packs) {
   for (const c of p.categories) md.push(`| ${c.role}${c.note ? `（${c.note}）` : ""} | ${fmt(c.bytes)} | ${c.count} |`);
 }
 md.push("");
-md.push("## 2. 总部同时留存两版的总量");
+md.push("## 2. 柜台班次授权包（断网交接件）");
+md.push("");
+md.push("| 授权包 | 电脑 | 班次 | 文件数 | 目录字节 | 私有工单 | 待发(缺资料) | map |");
+md.push("| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |");
+for (const p of counterPacks) {
+  md.push(`| ${p.name} | ${p.machine} | ${p.shiftId} | ${p.fileCount} | ${fmt(p.bytes)}（${p.bytes} B） | ${p.ticketCount} | ${p.pendingCount} | ${p.mapCount} |`);
+}
+md.push("");
+md.push("## 3. 总部同时留存两版的总量");
 md.push("");
 md.push(`- \`maintenance/\` 合计：**${fmt(material.hq.totalBytes)}**（${material.hq.totalFileCount} 个文件）`);
 md.push(`  - R1 维护资料：${fmt(material.hq.R1Bytes)}（${material.hq.R1FileCount} 文件）`);
 md.push(`  - R2 维护资料：${fmt(material.hq.R2Bytes)}（${material.hq.R2FileCount} 文件）`);
 md.push(`- 两个单版 tar.gz 分发包合计：${material.hq.twoTarGzTotalBytes == null ? "（由 finalize-packs 生成）" : fmt(material.hq.twoTarGzTotalBytes)}`);
 md.push("");
-md.push("## 3. 两版共有查询模块与各自营业表（源模块口径）");
+md.push("## 4. 两版共有查询模块与各自营业表（源模块口径）");
 md.push("");
 md.push("| 模块 | 路径 | 字节 | 归属 |");
 md.push("| --- | --- | ---: | --- |");
@@ -199,7 +232,7 @@ md.push(`| R2 专属营业表源码 | \`src/releases/r2/hours.ts\` | ${fmt(r2Hou
 md.push(`| R1 营业表数据 | \`data/generated/edition-hours-r1.json\` | ${fmt(r1TableJsonBytes)} | R1 |`);
 md.push(`| R2 营业表数据 | \`data/generated/edition-hours-r2.json\` | ${fmt(r2TableJsonBytes)} | R2 |`);
 md.push("");
-md.push("## 4. 旧版 R1 更正一个网点后，柜台须重新领用的内容");
+md.push("## 5. 旧版 R1 更正一个网点后，柜台须重新领用的内容");
 md.push("");
 if (correction) {
   md.push(`- 更正工单：${correction.ticket}`);
@@ -215,7 +248,7 @@ if (correction) {
   md.push("（尚未运行 scripts/correct-r1.mjs，运行 `npm run correct-r1` 后生成。）");
 }
 md.push("");
-md.push("## 5. 结论口径");
+md.push("## 6. 结论口径");
 md.push("");
 md.push("- 偏远柜台只领走一个版次的维护包即可离线处理该版报错；单版资料量见第 1 节。");
 md.push("- 总部同时保留 R1、R2 两版维护资料，总量见第 2 节；两版的共有查询模块在源码层面只维护一份。");

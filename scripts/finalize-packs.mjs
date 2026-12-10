@@ -62,5 +62,33 @@ for (const release of ["R1", "R2"]) {
   console.log(`[finalize] ${packName}: ${files.length + 1} 文件 / 目录 ${dirBytes} B / tar.gz ${tarBytes} B`);
 }
 
+// 柜台班次授权包：复制对账报告、重算校验和并打 tar.gz（断网交接件）。
+const COUNTER_PACKS = ["counter-A-shift1", "counter-A-shift2", "counter-B-shift2"];
+for (const packName of COUNTER_PACKS) {
+  const packDir = R(`packs/${packName}`);
+  if (!existsSync(packDir)) {
+    console.log(`[finalize] 跳过 ${packName}（尚未运行 issue-packs）`);
+    continue;
+  }
+  for (const [srcRel, destName] of [
+    ["reports/shift-drill.json", "shift-drill.json"],
+    ["reports/shift-pack-accounting.json", "shift-pack-accounting.json"],
+    ["reports/acceptance-report.json", "acceptance-report.json"],
+  ]) {
+    const src = R(srcRel);
+    if (existsSync(src)) cpSync(src, join(packDir, destName));
+  }
+  const files = listFilesRecursive(packDir).filter((f) => f.rel !== "SHA256SUMS");
+  const sums = files.map((f) => `${sha256(readFileSync(f.abs))}  ${f.rel}`).sort().join("\n");
+  writeFileSync(join(packDir, "SHA256SUMS"), sums + "\n");
+  const dirBytes = files.reduce((s, f) => s + f.size, 0) + statSync(join(packDir, "SHA256SUMS")).size;
+  const tarPath = R(`packs/${packName}.tar.gz`);
+  if (existsSync(tarPath)) execFileSync("rm", ["-f", tarPath]);
+  execFileSync("tar", ["-czf", tarPath, "-C", R("packs"), packName], { stdio: "pipe" });
+  const tarBytes = statSync(tarPath).size;
+  artifacts.push({ release: packName, packDir: `packs/${packName}`, fileCount: files.length + 1, dirBytes, tarPath: `packs/${packName}.tar.gz`, tarBytes });
+  console.log(`[finalize] ${packName}: ${files.length + 1} 文件 / 目录 ${dirBytes} B / tar.gz ${tarBytes} B`);
+}
+
 writeFileSync(R("reports/final-pack-artifacts.json"), JSON.stringify({ generatedAt: new Date().toISOString(), artifacts }, null, 2));
 console.log("[finalize] 写出 reports/final-pack-artifacts.json");

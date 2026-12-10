@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-10T22:05:14.601Z",
+  "batchSize": 7,
+  "materialMovement": {
+    "counter-A-shift1": {
+      "machine": "counter-A",
+      "action": "首班领用",
+      "collects": [
+        "R1 版全部 sourcemap（含营业表/打印/入口）",
+        "R2 版全部 sourcemap",
+        "首班授权范围内 4 条私有工单登记",
+        "shift-1 授权清单 current.json",
+        "值班台与零依赖服务器"
+      ]
+    },
+    "counter-A-shift2": {
+      "machine": "counter-A",
+      "action": "次班重领/变更（同一台电脑）",
+      "added": [
+        "R2 营业表授权（root/directory/R2 三入口）",
+        "R2 营业表私有工单登记"
+      ],
+      "revoked": [
+        "R1 营业表授权（入口 R1）——首班 R1 物理资料保留在磁盘但被闸门拦截"
+      ],
+      "retained": [
+        "R2 柜台打印授权与工单（首班已持有，无需重领）"
+      ]
+    },
+    "counter-B-shift2": {
+      "machine": "counter-B",
+      "action": "空电脑整包领用（与 A 次班同一份授权）",
+      "collects": [
+        "仅 R2 版 sourcemap（3 个 map）",
+        "次班授权范围内 4 条私有工单登记",
+        "shift-2 授权清单 current.json（与 A 次班字节相同）"
+      ]
+    }
+  },
+  "packs": [
+    {
+      "name": "counter-A-shift1",
+      "machine": "counter-A",
+      "shiftId": "shift-1",
+      "fileCount": 23,
+      "totalBytes": 2149983,
+      "includedReleases": [
+        "R1",
+        "R2"
+      ],
+      "issuedTickets": [
+        "T-f0f86cc538d1348f",
+        "T-4dc0cf94eec5fc5c",
+        "T-da477b4c4e42d4ed",
+        "T-e1c066c1fc7cafe4"
+      ],
+      "pendingTickets": [],
+      "mapFiles": [
+        "maps/hours-BCzLuDYx.js.map",
+        "maps/hours-ByceMnIT.js.map",
+        "maps/hours-BzywsOJ-.js.map",
+        "maps/index-Ci-eXIKx.js.map",
+        "maps/index-jU_J5h-6.js.map",
+        "maps/hours-BCzLuDYx.js.map",
+        "maps/hours-ByceMnIT.js.map",
+        "maps/hours-BzywsOJ-.js.map",
+        "maps/index-Ci-eXIKx.js.map",
+        "maps/index-jU_J5h-6.js.map"
+      ],
+      "queryableAfterHandover": [
+        {
+          "ticket": "T-f0f86cc538d1348f",
+          "scope": "R1/R1/hours"
+        },
+        {
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "scope": "R2/root/print"
+        },
+        {
+          "ticket": "T-da477b4c4e42d4ed",
+          "scope": "R1/R1/hours"
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "scope": "R2/R2/print"
+        }
+      ],
+      "missingAfterHandover": [],
+      "blockedAfterHandover": [
+        {
+          "ticket": "T-029b14eb77e7532d",
+          "scope": "R2/root/hours"
+        },
+        {
+          "ticket": "T-656105d9f477855b",
+          "scope": "R2/directory/hours"
+        },
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "scope": "R2/root/hours"
+        }
+      ]
+    },
+    {
+      "name": "counter-A-shift2",
+      "machine": "counter-A",
+      "shiftId": "shift-2",
+      "fileCount": 23,
+      "totalBytes": 2150634,
+      "includedReleases": [
+        "R1",
+        "R2"
+      ],
+      "issuedTickets": [
+        "T-4dc0cf94eec5fc5c",
+        "T-029b14eb77e7532d",
+        "T-656105d9f477855b",
+        "T-e1c066c1fc7cafe4"
+      ],
+      "pendingTickets": [
+        "T-6fc2d3e2da14f066"
+      ],
+      "mapFiles": [
+        "maps/hours-BCzLuDYx.js.map",
+        "maps/hours-ByceMnIT.js.map",
+        "maps/hours-BzywsOJ-.js.map",
+        "maps/index-Ci-eXIKx.js.map",
+        "maps/index-jU_J5h-6.js.map",
+        "maps/hours-BCzLuDYx.js.map",
+        "maps/hours-ByceMnIT.js.map",
+        "maps/hours-BzywsOJ-.js.map",
+        "maps/index-Ci-eXIKx.js.map",
+        "maps/index-jU_J5h-6.js.map"
+      ],
+      "queryableAfterHandover": [
+        {
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "scope": "R2/root/print"
+        },
+        {
+          "ticket": "T-029b14eb77e7532d",
+          "scope": "R2/root/hours"
+        },
+        {
+          "ticket": "T-656105d9f477855b",
+          "scope": "R2/directory/hours"
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "scope": "R2/R2/print"
+        }
+      ],
+      "missingAfterHandover": [
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "scope": "R2/root/hours"
+        }
+      ],
+      "blockedAfterHandover": [
+        {
+          "ticket": "T-f0f86cc538d1348f",
+          "scope": "R1/R1/hours"
+        },
+        {
+          "ticket": "T-da477b4c4e42d4ed",
+          "scope": "R1/R1/hours"
+        }
+      ]
+    },
+    {
+      "name": "counter-B-shift2",
+      "machine": "counter-B",
+      "shiftId": "shift-2",
+      "fileCount": 20,
+      "totalBytes": 1217850,
+      "includedReleases": [
+        "R2"
+      ],
+      "issuedTickets": [
+        "T-4dc0cf94eec5fc5c",
+        "T-029b14eb77e7532d",
+        "T-656105d9f477855b",
+        "T-e1c066c1fc7cafe4"
+      ],
+      "pendingTickets": [
+        "T-6fc2d3e2da14f066"
+      ],
+      "mapFiles": [
+        "maps/hours-BCzLuDYx.js.map",
+        "maps/hours-ByceMnIT.js.map",
+        "maps/index-Ci-eXIKx.js.map"
+      ],
+      "queryableAfterHandover": [
+        {
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "scope": "R2/root/print"
+        },
+        {
+          "ticket": "T-029b14eb77e7532d",
+          "scope": "R2/root/hours"
+        },
+        {
+          "ticket": "T-656105d9f477855b",
+          "scope": "R2/directory/hours"
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "scope": "R2/R2/print"
+        }
+      ],
+      "missingAfterHandover": [
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "scope": "R2/root/hours"
+        }
+      ],
+      "blockedAfterHandover": [
+        {
+          "ticket": "T-f0f86cc538d1348f",
+          "scope": "R1/R1/hours"
+        },
+        {
+          "ticket": "T-da477b4c4e42d4ed",
+          "scope": "R1/R1/hours"
+        }
+      ]
+    }
+  ],
+  "sameAuthorizationForEmptyMachine": {
+    "shiftAuthFile": "data/authorization/shift-2.json",
+    "A2": "4f54e75edc7108d6af5c79c802109f6e95193e5eca2f8e7add742aec2c0c526d",
+    "B2": "4f54e75edc7108d6af5c79c802109f6e95193e5eca2f8e7add742aec2c0c526d",
+    "identical": true
+  }
+}

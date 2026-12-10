@@ -1,21 +1,45 @@
 {
-  "generatedAt": "2026-12-10T18:51:35.307Z",
+  "generatedAt": "2026-12-10T22:05:27.698Z",
   "artifacts": [
     {
       "release": "R1",
       "packDir": "packs/repair-maintenance-R1",
-      "fileCount": 41,
-      "dirBytes": 1400120,
+      "fileCount": 47,
+      "dirBytes": 1452248,
       "tarPath": "packs/repair-maintenance-R1.tar.gz",
-      "tarBytes": 336992
+      "tarBytes": 351494
     },
     {
       "release": "R2",
       "packDir": "packs/repair-maintenance-R2",
-      "fileCount": 39,
-      "dirBytes": 1421835,
+      "fileCount": 45,
+      "dirBytes": 1475822,
       "tarPath": "packs/repair-maintenance-R2.tar.gz",
-      "tarBytes": 339053
+      "tarBytes": 354071
+    },
+    {
+      "release": "counter-A-shift1",
+      "packDir": "packs/counter-A-shift1",
+      "fileCount": 26,
+      "dirBytes": 2190030,
+      "tarPath": "packs/counter-A-shift1.tar.gz",
+      "tarBytes": 521134
+    },
+    {
+      "release": "counter-A-shift2",
+      "packDir": "packs/counter-A-shift2",
+      "fileCount": 26,
+      "dirBytes": 2190681,
+      "tarPath": "packs/counter-A-shift2.tar.gz",
+      "tarBytes": 521254
+    },
+    {
+      "release": "counter-B-shift2",
+      "packDir": "packs/counter-B-shift2",
+      "fileCount": 23,
+      "dirBytes": 1257897,
+      "tarPath": "packs/counter-B-shift2.tar.gz",
+      "tarBytes": 306705
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "ticket": "T-e1c066c1fc7cafe4",
+  "release": "R2",
+  "entryKind": "R2",
+  "area": "print",
+  "outletId": "donggang",
+  "sequence": 1,
+  "issueState": "issued",
+  "entryPath": "/R2/",
+  "reproFlag": "printError",
+  "reproUrl": "http://127.0.0.1:8137/R2/?printError=1#/store/donggang",
+  "stack": "Error: [PRINT] 柜台打印资料暂时不可用\n    at t (http://127.0.0.1:8137/R2/assets/hours-BCzLuDYx.js:1:31)\n    at I0 (http://127.0.0.1:8137/R2/assets/index-Ci-eXIKx.js:49:77191)",
+  "capturedAt": "2026-12-10T22:05:05.666Z"
+}

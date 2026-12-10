@@ -3,6 +3,6 @@
   "note": "将 delta/maps 下的新映射复制到维护包 maps/（保留旧哈希映射以兼容印出版原工单），用 delta/data/generated/edition-hours-r1.json 替换同名数据，并重算 SHA256SUMS。",
   "changedMaps": [
     "hours-C70UbCM7.js.map",
-    "index-Bl88wtuT.js.map"
+    "index-Dcgr6s68.js.map"
   ]
 }

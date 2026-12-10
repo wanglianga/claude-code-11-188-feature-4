@@ -1,0 +1,25 @@
+{
+  "shiftId": "shift-1",
+  "label": "首班授权",
+  "issuedAt": "2026-12-10T08:00:00.000Z",
+  "note": "首班获准处理旧版（R1）营业表故障与新版（R2）柜台打印故障；授权粒度为版次×区域×入口。",
+  "grants": [
+    {
+      "release": "R1",
+      "area": "hours",
+      "entries": [
+        "R1"
+      ]
+    },
+    {
+      "release": "R2",
+      "area": "print",
+      "entries": [
+        "root",
+        "directory",
+        "R2"
+      ]
+    }
+  ],
+  "revoked": []
+}

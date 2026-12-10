@@ -1,0 +1,14 @@
+{
+  "ticket": "T-da477b4c4e42d4ed",
+  "release": "R1",
+  "entryKind": "R1",
+  "area": "hours",
+  "outletId": "songqiao",
+  "sequence": 1,
+  "issueState": "issued",
+  "entryPath": "/R1/",
+  "reproFlag": "hoursError",
+  "reproUrl": "http://127.0.0.1:8137/R1/?hoursError=1#/store/songqiao",
+  "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at Ul (http://127.0.0.1:8137/R1/assets/index-jU_J5h-6.js:49:52191)",
+  "capturedAt": "2026-12-10T22:05:03.225Z"
+}

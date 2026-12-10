@@ -1,0 +1,35 @@
+{
+  "shiftId": "shift-2",
+  "label": "次班授权",
+  "issuedAt": "2026-12-10T14:00:00.000Z",
+  "note": "次班在同一台电脑上增加新版（R2）营业表权限，并收回旧版（R1）营业表权限；R2 柜台打印权限保留。本清单同时原样交给一台空电脑，断网后两机结论必须一致。",
+  "grants": [
+    {
+      "release": "R2",
+      "area": "hours",
+      "entries": [
+        "root",
+        "directory",
+        "R2"
+      ]
+    },
+    {
+      "release": "R2",
+      "area": "print",
+      "entries": [
+        "root",
+        "directory",
+        "R2"
+      ]
+    }
+  ],
+  "revoked": [
+    {
+      "release": "R1",
+      "area": "hours",
+      "entries": [
+        "R1"
+      ]
+    }
+  ]
+}

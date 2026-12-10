@@ -1,22 +1,37 @@
 {
-  "id": "R1-hours-error",
+  "id": "R1-fault-doc",
   "release": "R1",
-  "capturedAt": "2026-12-10T18:46:32.944Z",
-  "url": "http://127.0.0.1:8080/R1/?hoursError=1#/store/songqiao",
+  "capturedAt": "2026-12-10T22:05:07.525Z",
   "expectedLocation": "src/releases/r1/hours.ts:16",
-  "receipt": {
-    "release": "R1",
-    "entryKind": "R1",
-    "area": "hours",
-    "outletId": "songqiao",
-    "doorplate": "",
-    "address": "松桥路 21 号",
-    "url": "http://127.0.0.1:8080/R1/?hoursError=1#/store/songqiao",
-    "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8080/R1/assets/hours-BzywsOJ-.js:1:376)\n    at yt (http://127.0.0.1:8080/R1/assets/index-1xexiUjG.js:49:50983)",
-    "sequence": 688.2000000001863,
-    "capturedAt": "2026-12-10T18:46:32.863Z"
-  },
-  "browserConsole": [
-    "[R1] hours fault Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8080/R1/assets/hours-BzywsOJ-.js:1:376)\n    at yt (http://127.0.0.1:8080/R1/assets/index-1xexiUjG.js:49:50983)"
-  ]
+  "tickets": [
+    {
+      "ticket": "T-f0f86cc538d1348f",
+      "release": "R1",
+      "entryKind": "R1",
+      "area": "hours",
+      "outletId": "songqiao",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/R1/",
+      "reproFlag": "hoursError",
+      "reproUrl": "http://127.0.0.1:8137/R1/?hoursError=1#/store/songqiao",
+      "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at Ul (http://127.0.0.1:8137/R1/assets/index-jU_J5h-6.js:49:52191)",
+      "capturedAt": "2026-12-10T22:05:01.603Z"
+    },
+    {
+      "ticket": "T-da477b4c4e42d4ed",
+      "release": "R1",
+      "entryKind": "R1",
+      "area": "hours",
+      "outletId": "songqiao",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/R1/",
+      "reproFlag": "hoursError",
+      "reproUrl": "http://127.0.0.1:8137/R1/?hoursError=1#/store/songqiao",
+      "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at Ul (http://127.0.0.1:8137/R1/assets/index-jU_J5h-6.js:49:52191)",
+      "capturedAt": "2026-12-10T22:05:03.225Z"
+    }
+  ],
+  "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at Ul (http://127.0.0.1:8137/R1/assets/index-jU_J5h-6.js:49:52191)"
 }

@@ -1,7 +1,7 @@
 {
   "title": "维修网点目录发布验收记录",
-  "generatedAt": "2026-12-10T18:46:13.614Z",
-  "baseUrl": "http://127.0.0.1:8080",
+  "generatedAt": "2026-12-10T22:04:45.232Z",
+  "baseUrl": "http://127.0.0.1:8137",
   "node": "v22.14.0",
   "browser": "131.0.6778.33",
   "releases": {
@@ -10,60 +10,60 @@
         {
           "id": "r1-R1-songqiao",
           "release": "R1",
-          "url": "http://127.0.0.1:8080/R1/#/store/songqiao",
+          "url": "http://127.0.0.1:8137/R1/#/store/songqiao",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 09:00–17:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 217088,
+          "loadedBytes": 220405,
           "expectedHours": "周一至周五 09:00–17:00",
           "error": null
         },
         {
           "id": "r1-R1-hekou",
           "release": "R1",
-          "url": "http://127.0.0.1:8080/R1/#/store/hekou",
+          "url": "http://127.0.0.1:8137/R1/#/store/hekou",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
-          "loadedBytes": 216944,
+          "loadedBytes": 220261,
           "expectedHours": "周一至周五 08:30–17:30",
           "error": null
         },
         {
           "id": "r1-R1-qingshi",
           "release": "R1",
-          "url": "http://127.0.0.1:8080/R1/#/store/qingshi",
+          "url": "http://127.0.0.1:8137/R1/#/store/qingshi",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
-          "loadedBytes": 216944,
+          "loadedBytes": 220261,
           "expectedHours": "周一至周五 09:00–16:30",
           "error": null
         },
         {
           "id": "r1-R1-donggang",
           "release": "R1",
-          "url": "http://127.0.0.1:8080/R1/#/store/donggang",
+          "url": "http://127.0.0.1:8137/R1/#/store/donggang",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
-          "loadedBytes": 216944,
+          "loadedBytes": 220261,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r1-R1-root",
           "release": "R1",
-          "url": "http://127.0.0.1:8080/R1/",
+          "url": "http://127.0.0.1:8137/R1/",
           "kind": "old-qr-entry",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 09:00–17:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 217088,
+          "loadedBytes": 220405,
           "expectedHours": "周一至周五 09:00–17:00",
           "error": null
         }
@@ -71,33 +71,27 @@
       "entriesPass": true,
       "lookups": [
         {
-          "errorId": "R1-hours-error",
-          "errorRelease": "R1",
-          "pack": "maintenance/R1",
+          "ticket": "T-f0f86cc538d1348f",
           "location": "src/releases/r1/hours.ts:16",
-          "expectedLocation": "src/releases/r1/hours.ts:16",
-          "pass": true,
-          "reason": "定位到 throw 行；throw new Error(`[R1] Directory schedule unavailable for outlet ${outletId}`);"
+          "expected": "src/releases/r1/hours.ts:16",
+          "pass": true
         },
         {
-          "errorId": "R1-hours-error",
-          "errorRelease": "R1",
-          "pack": "packs/repair-maintenance-R1",
+          "ticket": "T-da477b4c4e42d4ed",
           "location": "src/releases/r1/hours.ts:16",
-          "expectedLocation": "src/releases/r1/hours.ts:16",
-          "pass": true,
-          "reason": "定位到 throw 行；throw new Error(`[R1] Directory schedule unavailable for outlet ${outletId}`);"
+          "expected": "src/releases/r1/hours.ts:16",
+          "pass": true
         }
       ],
       "crossEditionGuard": {
-        "againstPack": "packs/repair-maintenance-R2",
+        "against": "maintenance/R2",
         "pass": true,
-        "detail": "版次不匹配：报错属于 R1，当前维护资料是 R2；请领用 R1 版维护包后再查。"
+        "detail": "明确拒绝：R1 ≠ R2"
       },
       "corePass": true,
       "publicEntryCount": 5,
-      "totalLoadedBytes": 1085008,
-      "selfContainedCopyBytes": 217088,
+      "totalLoadedBytes": 1101593,
+      "selfContainedCopyBytes": 220405,
       "pass": true
     },
     "R2": {
@@ -105,180 +99,180 @@
         {
           "id": "r2-root-songqiao",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/#/store/songqiao",
+          "url": "http://127.0.0.1:8137/#/store/songqiao",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 241812,
+          "loadedBytes": 245129,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-root-hekou",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/#/store/hekou",
+          "url": "http://127.0.0.1:8137/#/store/hekou",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 08:30–17:30",
           "error": null
         },
         {
           "id": "r2-root-qingshi",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/#/store/qingshi",
+          "url": "http://127.0.0.1:8137/#/store/qingshi",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 09:00–16:30",
           "error": null
         },
         {
           "id": "r2-root-donggang",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/#/store/donggang",
+          "url": "http://127.0.0.1:8137/#/store/donggang",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-root-root",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/",
+          "url": "http://127.0.0.1:8137/",
           "kind": "public-entry",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 241812,
+          "loadedBytes": 245129,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-directory-songqiao",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/directory/#/store/songqiao",
+          "url": "http://127.0.0.1:8137/directory/#/store/songqiao",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 241812,
+          "loadedBytes": 245129,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-directory-hekou",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/directory/#/store/hekou",
+          "url": "http://127.0.0.1:8137/directory/#/store/hekou",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 08:30–17:30",
           "error": null
         },
         {
           "id": "r2-directory-qingshi",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/directory/#/store/qingshi",
+          "url": "http://127.0.0.1:8137/directory/#/store/qingshi",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 09:00–16:30",
           "error": null
         },
         {
           "id": "r2-directory-donggang",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/directory/#/store/donggang",
+          "url": "http://127.0.0.1:8137/directory/#/store/donggang",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-directory-root",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/directory/",
+          "url": "http://127.0.0.1:8137/directory/",
           "kind": "public-entry",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 241812,
+          "loadedBytes": 245129,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-R2-songqiao",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/R2/#/store/songqiao",
+          "url": "http://127.0.0.1:8137/R2/#/store/songqiao",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 241812,
+          "loadedBytes": 245129,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-R2-hekou",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/R2/#/store/hekou",
+          "url": "http://127.0.0.1:8137/R2/#/store/hekou",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 08:30–17:30",
           "error": null
         },
         {
           "id": "r2-R2-qingshi",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/R2/#/store/qingshi",
+          "url": "http://127.0.0.1:8137/R2/#/store/qingshi",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 09:00–16:30",
           "error": null
         },
         {
           "id": "r2-R2-donggang",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/R2/#/store/donggang",
+          "url": "http://127.0.0.1:8137/R2/#/store/donggang",
           "kind": "qr-deep",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
-          "loadedBytes": 241668,
+          "loadedBytes": 244985,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         },
         {
           "id": "r2-R2-root",
           "release": "R2",
-          "url": "http://127.0.0.1:8080/R2/",
+          "url": "http://127.0.0.1:8137/R2/",
           "kind": "public-entry",
           "httpStatus": 200,
           "pass": true,
           "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
-          "loadedBytes": 241812,
+          "loadedBytes": 245129,
           "expectedHours": "周一至周五 10:00–18:00",
           "error": null
         }
@@ -286,35 +280,445 @@
       "entriesPass": true,
       "lookups": [
         {
-          "errorId": "R2-hours-error",
-          "errorRelease": "R2",
-          "pack": "maintenance/R2",
+          "ticket": "T-029b14eb77e7532d",
           "location": "src/releases/r2/hours.ts:15",
-          "expectedLocation": "src/releases/r2/hours.ts:15",
-          "pass": true,
-          "reason": "定位到 throw 行；throw new Error(`[R2] Directory schedule unavailable for outlet ${outletId}`);"
+          "expected": "src/releases/r2/hours.ts:15",
+          "pass": true
         },
         {
-          "errorId": "R2-hours-error",
-          "errorRelease": "R2",
-          "pack": "packs/repair-maintenance-R2",
+          "ticket": "T-656105d9f477855b",
           "location": "src/releases/r2/hours.ts:15",
-          "expectedLocation": "src/releases/r2/hours.ts:15",
-          "pass": true,
-          "reason": "定位到 throw 行；throw new Error(`[R2] Directory schedule unavailable for outlet ${outletId}`);"
+          "expected": "src/releases/r2/hours.ts:15",
+          "pass": true
+        },
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "location": "src/releases/r2/hours.ts:15",
+          "expected": "src/releases/r2/hours.ts:15",
+          "pass": true
+        },
+        {
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "location": "src/print/hours.ts:8",
+          "expected": "src/print/hours.ts:8",
+          "pass": true
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "location": "src/print/hours.ts:8",
+          "expected": "src/print/hours.ts:8",
+          "pass": true
         }
       ],
       "crossEditionGuard": {
-        "againstPack": "packs/repair-maintenance-R1",
+        "against": "maintenance/R1",
         "pass": true,
-        "detail": "版次不匹配：报错属于 R2，当前维护资料是 R1；请领用 R2 版维护包后再查。"
+        "detail": "明确拒绝：R2 ≠ R1"
       },
       "corePass": true,
       "publicEntryCount": 15,
-      "totalLoadedBytes": 3625884,
-      "selfContainedCopyBytes": 241812,
+      "totalLoadedBytes": 3675639,
+      "selfContainedCopyBytes": 245129,
       "pass": true
     }
+  },
+  "faultBatch": {
+    "size": 7,
+    "checks": [
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "回执不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "公开私有字段数为 0",
+        "pass": true
+      },
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "不含门牌号密语",
+        "pass": true
+      },
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "不含完整查询地址(http)",
+        "pass": true
+      },
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "不含内部源码/堆栈信息",
+        "pass": true
+      },
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "实际剪贴板与页面回执逐字节一致",
+        "pass": true
+      },
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "报错后可重开原网点",
+        "pass": true
+      },
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "name": "私有登记不含门牌号",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "回执不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "公开私有字段数为 0",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "不含门牌号密语",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "不含完整查询地址(http)",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "不含内部源码/堆栈信息",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "实际剪贴板与页面回执逐字节一致",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "报错后可重开原网点",
+        "pass": true
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "name": "私有登记不含门牌号",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "回执不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "公开私有字段数为 0",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "不含门牌号密语",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "不含完整查询地址(http)",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "不含内部源码/堆栈信息",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "实际剪贴板与页面回执逐字节一致",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "报错后可重开原网点",
+        "pass": true
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "name": "私有登记不含门牌号",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "回执不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "公开私有字段数为 0",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "不含门牌号密语",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "不含完整查询地址(http)",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "不含内部源码/堆栈信息",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "实际剪贴板与页面回执逐字节一致",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "报错后可重开原网点",
+        "pass": true
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "name": "私有登记不含门牌号",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "回执不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "公开私有字段数为 0",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "不含门牌号密语",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "不含完整查询地址(http)",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "不含内部源码/堆栈信息",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "实际剪贴板与页面回执逐字节一致",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "报错后可重开原网点",
+        "pass": true
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "name": "私有登记不含门牌号",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "回执不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "公开私有字段数为 0",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "不含门牌号密语",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "不含完整查询地址(http)",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "不含内部源码/堆栈信息",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "实际剪贴板与页面回执逐字节一致",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "报错后可重开原网点",
+        "pass": true
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "name": "私有登记不含门牌号",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "回执不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "公开私有字段数为 0",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "不含门牌号密语",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "不含完整查询地址(http)",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "不含内部源码/堆栈信息",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "实际剪贴板与页面回执逐字节一致",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "报错后可重开原网点",
+        "pass": true
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "name": "私有登记不含门牌号",
+        "pass": true
+      },
+      {
+        "ticket": "consecutive",
+        "name": "连续故障生成两条独立回执（不合并）",
+        "pass": true
+      },
+      {
+        "ticket": "consecutive",
+        "name": "第一条剪贴板与回执一致且为打印故障",
+        "pass": true
+      },
+      {
+        "ticket": "consecutive",
+        "name": "第二条剪贴板与回执一致且为营业表故障",
+        "pass": true
+      },
+      {
+        "ticket": "consecutive",
+        "name": "两条回执均不含门牌密语",
+        "pass": true
+      },
+      {
+        "ticket": "consecutive",
+        "name": "两条回执均不超过 512 字节",
+        "pass": true
+      },
+      {
+        "ticket": "consecutive",
+        "name": "序号递增（第二条 n 更大）",
+        "pass": true
+      },
+      {
+        "ticket": "batch",
+        "name": "同版同入口两处故障工单号不同（分别定位）",
+        "pass": true
+      },
+      {
+        "ticket": "batch",
+        "name": "两处故障显示同一句公共提示",
+        "pass": true
+      },
+      {
+        "ticket": "batch",
+        "name": "7 条故障逐条独立、未合并",
+        "pass": true
+      }
+    ],
+    "allPass": true,
+    "receipts": [
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "bytes": 246
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "bytes": 248
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "bytes": 246
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "bytes": 248
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "bytes": 250
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "bytes": 246
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "bytes": 247
+      }
+    ],
+    "tickets": [
+      {
+        "ticket": "T-f0f86cc538d1348f",
+        "scope": "R1/R1/hours",
+        "issueState": "issued"
+      },
+      {
+        "ticket": "T-4dc0cf94eec5fc5c",
+        "scope": "R2/root/print",
+        "issueState": "issued"
+      },
+      {
+        "ticket": "T-da477b4c4e42d4ed",
+        "scope": "R1/R1/hours",
+        "issueState": "issued"
+      },
+      {
+        "ticket": "T-029b14eb77e7532d",
+        "scope": "R2/root/hours",
+        "issueState": "issued"
+      },
+      {
+        "ticket": "T-656105d9f477855b",
+        "scope": "R2/directory/hours",
+        "issueState": "issued"
+      },
+      {
+        "ticket": "T-e1c066c1fc7cafe4",
+        "scope": "R2/R2/print",
+        "issueState": "issued"
+      },
+      {
+        "ticket": "T-6fc2d3e2da14f066",
+        "scope": "R2/root/hours",
+        "issueState": "pending"
+      }
+    ]
   },
   "leakChecks": [
     {
@@ -372,8 +776,8 @@
       "verdict": "已防护（HTTP 401）"
     },
     {
-      "path": "/maintenance/R2/pack-manifest.json",
-      "kind": "maintenance-material",
+      "path": "/maintenance/R2/tickets",
+      "kind": "maintenance-tickets",
       "mustBeProtected": true,
       "status": 401,
       "bytes": 64,
@@ -381,16 +785,7 @@
       "verdict": "已防护（HTTP 401）"
     },
     {
-      "path": "/packs/repair-maintenance-R1/pack-manifest.json",
-      "kind": "counter-pack",
-      "mustBeProtected": true,
-      "status": 401,
-      "bytes": 64,
-      "expected": true,
-      "verdict": "已防护（HTTP 401）"
-    },
-    {
-      "path": "/packs/repair-maintenance-R2/pack-manifest.json",
+      "path": "/packs/counter-A-shift2/authorization/current.json",
       "kind": "counter-pack",
       "mustBeProtected": true,
       "status": 401,
@@ -403,7 +798,7 @@
       "kind": "duty-shell",
       "mustBe200": true,
       "status": 200,
-      "bytes": 500,
+      "bytes": 513,
       "expected": true,
       "verdict": "可访问（200）"
     },
@@ -424,36 +819,26 @@
       "detail": "总部在线 · duty"
     },
     {
-      "name": "总部值班台浏览器定位 R1 报错",
+      "name": "总部全量模式批次三态评估（全部可定位）",
       "pass": true,
-      "detail": "界面定位 src/releases/r1/hours.ts:16:10（产物帧 hours-BzywsOJ-.js）；期望 src/releases/r1/hours.ts:16"
+      "detail": "可定位 7/7；可定位R1/R1/hours #1 · T-f0f86cc538d1348f授权且资料齐全，已定位到源码模块与行号。src/releases/r1/hours.ts:16:10（产物帧 hours-BzywsOJ-.js）可定位R2/roo"
     },
     {
-      "name": "总部值班台浏览器定位 R2 报错",
+      "name": "值班台验收记录页渲染结论横幅",
       "pass": true,
-      "detail": "界面定位 src/releases/r2/hours.ts:15:10（产物帧 hours-ByceMnIT.js）；期望 src/releases/r2/hours.ts:15"
-    },
-    {
-      "name": "值班台验收记录页渲染结论",
-      "pass": true,
-      "detail": "ACCEPTANCE_PASS · 两个发行版全部入口流程通过"
+      "detail": "ACCEPTANCE_PASS"
     }
   ],
   "packUiChecks": [
     {
-      "name": "离线包模式识别（无总部连接）",
+      "name": "离线授权包模式识别",
       "pass": true,
-      "detail": "离线维护包 · R1"
+      "detail": "离线授权包 · counter-A · shift-2"
     },
     {
-      "name": "柜台单版资料独立定位 R1 报错",
+      "name": "次班电脑 A 浏览器三态区分（含撤权拦截与缺资料）",
       "pass": true,
-      "detail": "界面定位 src/releases/r1/hours.ts:16:10（产物帧 hours-BzywsOJ-.js）；期望 src/releases/r1/hours.ts:16"
-    },
-    {
-      "name": "R1 离线包拒绝跨版 R2 工单（不指向无关文件）",
-      "pass": true,
-      "detail": "⚠ 版次不匹配：报错属于 R2，当前维护资料是 R1；请领用 R2 版维护包后再查。"
+      "detail": "可定位 4 / 缺资料 1 / 未授权 2；未授权R1/R1/hours #1 · T-4bf62f5ec076120c当前班次授权不包含 R1 版营业表（入口 R1）；即使本机留有旧资料也不得查此工单。可定位R2/root/print #1 · T-a8d2657adeebff3f授权且资料齐全，已定位到源码模块与行号。"
     }
   ],
   "securityScan": {
@@ -465,8 +850,8 @@
   },
   "leakChecksPass": true,
   "coreOverallPass": true,
-  "dutyUiPass": true,
-  "packUiPass": true,
   "overallPass": true,
-  "finishedAt": "2026-12-10T18:46:38.111Z"
+  "finishedAt": "2026-12-10T22:05:11.071Z",
+  "dutyUiPass": true,
+  "packUiPass": true
 }

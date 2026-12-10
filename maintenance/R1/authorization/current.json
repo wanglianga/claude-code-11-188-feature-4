@@ -1,0 +1,40 @@
+{
+  "shiftId": "headquarters-full",
+  "label": "总部全量留存（两版资料齐全）",
+  "issuedAt": "2026-12-10T22:04:40.916Z",
+  "grants": [
+    {
+      "release": "R1",
+      "area": "hours",
+      "entries": [
+        "R1"
+      ]
+    },
+    {
+      "release": "R1",
+      "area": "print",
+      "entries": [
+        "R1"
+      ]
+    },
+    {
+      "release": "R2",
+      "area": "hours",
+      "entries": [
+        "root",
+        "directory",
+        "R2"
+      ]
+    },
+    {
+      "release": "R2",
+      "area": "print",
+      "entries": [
+        "root",
+        "directory",
+        "R2"
+      ]
+    }
+  ],
+  "revoked": []
+}

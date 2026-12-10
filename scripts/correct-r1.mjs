@@ -248,13 +248,18 @@ if (await waitReady("http://127.0.0.1:8813/")) {
     await page.goto("http://127.0.0.1:8813/?hoursError=1#/store/qingshi", { waitUntil: "networkidle" });
     await page.click("[data-testid=open-hours]");
     await page.waitForSelector("[data-testid=fault-panel]", { timeout: 10_000 });
-    const receiptText = await page.textContent("[data-testid=fault-receipt]");
+    const receiptText = await page.textContent("[data-testid=fault-item] [data-testid=fault-receipt]");
     const receipt = JSON.parse(receiptText);
-    const patchedResolve = await resolveAgainstPack(updatedPackDir, receiptText);
+    // v2 公开回执不含堆栈：维护员从浏览器内存的私有登记取回完整堆栈做私有回查。
+    const privateDetail = await page.evaluate((ticket) => {
+      const reg = window.__REPAIR_PRIVATE_FAULTS__ ?? [];
+      return reg.find((d) => d.ticket === ticket) ?? null;
+    }, receipt.ticket);
+    const patchedResolve = await resolveAgainstPack(updatedPackDir, JSON.stringify({ stack: privateDetail.stack }));
     const loc = patchedResolve.primary ? `${patchedResolve.primary.source}:${patchedResolve.primary.line}` : null;
-    patchUi.pass = loc === "src/releases/r1/hours.ts:16" && receipt.release === "R1";
-    patchUi.detail = `补丁版真实报错 ${receipt.stack.split("\n")[0]}；更新包定位 ${loc}；top chunk ${receipt.stack.match(/\/assets\/([^:)]+)/)?.[1]}`;
-    writeFileSync(join(correctionDir, "patched-R1-error.json"), JSON.stringify({ id: "R1-qingshi-corrected-error", release: "R1", receipt }, null, 2));
+    patchUi.pass = loc === "src/releases/r1/hours.ts:16" && receipt.rel === "R1";
+    patchUi.detail = `补丁版真实报错工单 ${receipt.ticket}；更新包定位 ${loc}；top chunk ${privateDetail.stack.match(/\/assets\/([^:)]+)/)?.[1]}`;
+    writeFileSync(join(correctionDir, "patched-R1-error.json"), JSON.stringify({ id: "R1-qingshi-corrected-error", release: "R1", receipt, ticket: privateDetail, stack: privateDetail.stack }, null, 2));
   } catch (error) {
     patchUi.detail = String(error.stack ?? error);
   } finally {

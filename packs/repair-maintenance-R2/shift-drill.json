@@ -1,113 +1,251 @@
 {
-  "generatedAt": "2026-12-10T18:45:27.882Z",
-  "note": "工单均为验收时真实 Chromium 报错捕获；定位使用各版维护包 sourcemap，全程离线解析。",
+  "generatedAt": "2026-12-10T22:05:16.115Z",
+  "batchSize": 7,
+  "note": "全部评估在断网目录上本地执行；结论只取决于 authorization/current.json、tickets/ 与 maps/，确定性可重复。",
   "schedules": [
     {
-      "id": "continuous-R1",
-      "name": "连续同版班次（R1 工单 ×3，仅用 R1 单版维护包）",
+      "id": "shift1-counter-A",
+      "name": "首班 · 电脑 A（R1 营业表 + R2 打印）",
       "tickets": [
         {
-          "release": "R1"
-        },
-        {
-          "release": "R1"
-        },
-        {
-          "release": "R1"
-        }
-      ],
-      "results": [
-        {
-          "release": "R1",
+          "ticket": "T-f0f86cc538d1348f",
+          "scope": "R1/R1/hours",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
           "location": "src/releases/r1/hours.ts:16",
-          "pass": true,
-          "chunk": "hours-BzywsOJ-.js"
+          "expected": "locatable",
+          "pass": true
         },
         {
-          "release": "R1",
-          "location": "src/releases/r1/hours.ts:16",
-          "pass": true,
-          "chunk": "hours-BzywsOJ-.js"
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "scope": "R2/root/print",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
+          "location": "src/print/hours.ts:8",
+          "expected": "locatable",
+          "pass": true
         },
         {
-          "release": "R1",
+          "ticket": "T-da477b4c4e42d4ed",
+          "scope": "R1/R1/hours",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
           "location": "src/releases/r1/hours.ts:16",
-          "pass": true,
-          "chunk": "hours-BzywsOJ-.js"
+          "expected": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-029b14eb77e7532d",
+          "scope": "R2/root/hours",
+          "state": "unauthorized",
+          "reason": "当前班次授权不包含 R2 版营业表（入口 root）；即使本机留有旧资料也不得查此工单。",
+          "location": null,
+          "expected": "unauthorized",
+          "pass": true
+        },
+        {
+          "ticket": "T-656105d9f477855b",
+          "scope": "R2/directory/hours",
+          "state": "unauthorized",
+          "reason": "当前班次授权不包含 R2 版营业表（入口 directory）；即使本机留有旧资料也不得查此工单。",
+          "location": null,
+          "expected": "unauthorized",
+          "pass": true
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "scope": "R2/R2/print",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
+          "location": "src/print/hours.ts:8",
+          "expected": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "scope": "R2/root/hours",
+          "state": "unauthorized",
+          "reason": "当前班次授权不包含 R2 版营业表（入口 root）；即使本机留有旧资料也不得查此工单。",
+          "location": null,
+          "expected": "unauthorized",
+          "pass": true
         }
       ],
       "pass": true
     },
     {
-      "id": "interleaved-R1-R2",
-      "name": "两版交错班次（R1→R2→R1→R2，总部留存两版资料）",
+      "id": "shift2-counter-A",
+      "name": "次班 · 同一台电脑 A（增 R2 营业表、收 R1 营业表，首班资料遗留）",
       "tickets": [
         {
-          "release": "R1"
+          "ticket": "T-f0f86cc538d1348f",
+          "scope": "R1/R1/hours",
+          "state": "unauthorized",
+          "reason": "当前班次授权不包含 R1 版营业表（入口 R1）；即使本机留有旧资料也不得查此工单。",
+          "location": null,
+          "expected": "unauthorized",
+          "pass": true
         },
         {
-          "release": "R2"
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "scope": "R2/root/print",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
+          "location": "src/print/hours.ts:8",
+          "expected": "locatable",
+          "pass": true
         },
         {
-          "release": "R1"
+          "ticket": "T-da477b4c4e42d4ed",
+          "scope": "R1/R1/hours",
+          "state": "unauthorized",
+          "reason": "当前班次授权不包含 R1 版营业表（入口 R1）；即使本机留有旧资料也不得查此工单。",
+          "location": null,
+          "expected": "unauthorized",
+          "pass": true
         },
         {
-          "release": "R2"
+          "ticket": "T-029b14eb77e7532d",
+          "scope": "R2/root/hours",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
+          "location": "src/releases/r2/hours.ts:15",
+          "expected": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-656105d9f477855b",
+          "scope": "R2/directory/hours",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
+          "location": "src/releases/r2/hours.ts:15",
+          "expected": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "scope": "R2/R2/print",
+          "state": "locatable",
+          "reason": "授权且资料齐全，已定位到源码模块与行号。",
+          "location": "src/print/hours.ts:8",
+          "expected": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "scope": "R2/root/hours",
+          "state": "missing-materials",
+          "reason": "该范围已授权，但本机缺少工单 T-6fc2d3e2da14f066 的私有登记（含堆栈）；请领用/补领对应资料后，用同一条回执重新回查。",
+          "location": null,
+          "expected": "missing-materials",
+          "pass": true
         }
       ],
-      "results": [
-        {
-          "release": "R1",
-          "location": "src/releases/r1/hours.ts:16",
-          "pass": true,
-          "chunk": "hours-BzywsOJ-.js"
-        },
-        {
-          "release": "R2",
-          "location": "src/releases/r2/hours.ts:15",
-          "pass": true,
-          "chunk": "hours-ByceMnIT.js"
-        },
-        {
-          "release": "R1",
-          "location": "src/releases/r1/hours.ts:16",
-          "pass": true,
-          "chunk": "hours-BzywsOJ-.js"
-        },
-        {
-          "release": "R2",
-          "location": "src/releases/r2/hours.ts:15",
-          "pass": true,
-          "chunk": "hours-ByceMnIT.js"
-        }
-      ],
+      "carryOver": {
+        "r1MaterialsStillOnDisk": true,
+        "blockedByAuthorization": true
+      },
       "pass": true
     },
     {
-      "id": "continuous-R2",
-      "name": "连续同版班次（R2 工单 ×2，仅用 R2 单版维护包）",
+      "id": "shift2-counter-B",
+      "name": "次班 · 空电脑 B（同一份次班授权，无任何首班遗留）",
       "tickets": [
         {
-          "release": "R2"
+          "ticket": "T-f0f86cc538d1348f",
+          "scope": "R1/R1/hours",
+          "stateB": "unauthorized",
+          "stateA": "unauthorized",
+          "pass": true
         },
         {
-          "release": "R2"
-        }
-      ],
-      "results": [
-        {
-          "release": "R2",
-          "location": "src/releases/r2/hours.ts:15",
-          "pass": true,
-          "chunk": "hours-ByceMnIT.js"
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "scope": "R2/root/print",
+          "stateB": "locatable",
+          "stateA": "locatable",
+          "pass": true
         },
         {
-          "release": "R2",
-          "location": "src/releases/r2/hours.ts:15",
-          "pass": true,
-          "chunk": "hours-ByceMnIT.js"
+          "ticket": "T-da477b4c4e42d4ed",
+          "scope": "R1/R1/hours",
+          "stateB": "unauthorized",
+          "stateA": "unauthorized",
+          "pass": true
+        },
+        {
+          "ticket": "T-029b14eb77e7532d",
+          "scope": "R2/root/hours",
+          "stateB": "locatable",
+          "stateA": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-656105d9f477855b",
+          "scope": "R2/directory/hours",
+          "stateB": "locatable",
+          "stateA": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "scope": "R2/R2/print",
+          "stateB": "locatable",
+          "stateA": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "scope": "R2/root/hours",
+          "stateB": "missing-materials",
+          "stateA": "missing-materials",
+          "pass": true
         }
       ],
+      "threeClassesDistinguishable": true,
+      "deterministicEqualsA": true,
+      "pass": true
+    },
+    {
+      "id": "refill-reuse-receipt",
+      "name": "补齐资料后已发出回执直接沿用（无需居民重新复制）",
+      "tickets": [
+        {
+          "ticket": "T-f0f86cc538d1348f",
+          "state": "unauthorized",
+          "pass": false
+        },
+        {
+          "ticket": "T-4dc0cf94eec5fc5c",
+          "state": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-da477b4c4e42d4ed",
+          "state": "unauthorized",
+          "pass": false
+        },
+        {
+          "ticket": "T-029b14eb77e7532d",
+          "state": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-656105d9f477855b",
+          "state": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-e1c066c1fc7cafe4",
+          "state": "locatable",
+          "pass": true
+        },
+        {
+          "ticket": "T-6fc2d3e2da14f066",
+          "state": "locatable",
+          "pass": true
+        }
+      ],
+      "r1StillBlocked": true,
       "pass": true
     }
   ],

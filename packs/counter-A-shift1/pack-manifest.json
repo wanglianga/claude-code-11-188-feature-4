@@ -1,0 +1,29 @@
+{
+  "pack": "counter-A-shift1",
+  "machine": "counter-A",
+  "shiftId": "shift-1",
+  "shiftLabel": "首班授权",
+  "builtAt": "2026-12-10T22:05:12.140Z",
+  "authorization": "authorization/current.json",
+  "includedReleases": [
+    "R1",
+    "R2"
+  ],
+  "carryOver": [],
+  "ticketFiles": [
+    "tickets/T-f0f86cc538d1348f.json",
+    "tickets/T-4dc0cf94eec5fc5c.json",
+    "tickets/T-da477b4c4e42d4ed.json",
+    "tickets/T-e1c066c1fc7cafe4.json"
+  ],
+  "pendingTickets": [],
+  "mapFiles": [
+    "maps/hours-BCzLuDYx.js.map",
+    "maps/hours-BzywsOJ-.js.map",
+    "maps/index-jU_J5h-6.js.map",
+    "maps/hours-BCzLuDYx.js.map",
+    "maps/hours-ByceMnIT.js.map",
+    "maps/index-Ci-eXIKx.js.map"
+  ],
+  "verdictRule": "授权清单优先：unauthorized > missing-materials > locatable；同机结论只取决于 current.json、tickets/ 与 maps/。"
+}

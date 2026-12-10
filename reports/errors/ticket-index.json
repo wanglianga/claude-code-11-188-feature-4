@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-10T22:05:07.519Z",
+  "tickets": [
+    {
+      "ticket": "T-f0f86cc538d1348f",
+      "release": "R1",
+      "entryKind": "R1",
+      "area": "hours",
+      "outletId": "songqiao",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/R1/",
+      "reproFlag": "hoursError",
+      "reproUrl": "http://127.0.0.1:8137/R1/?hoursError=1#/store/songqiao",
+      "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at Ul (http://127.0.0.1:8137/R1/assets/index-jU_J5h-6.js:49:52191)",
+      "capturedAt": "2026-12-10T22:05:01.603Z"
+    },
+    {
+      "ticket": "T-4dc0cf94eec5fc5c",
+      "release": "R2",
+      "entryKind": "root",
+      "area": "print",
+      "outletId": "songqiao",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/",
+      "reproFlag": "printError",
+      "reproUrl": "http://127.0.0.1:8137/?printError=1#/store/songqiao",
+      "stack": "Error: [PRINT] 柜台打印资料暂时不可用\n    at t (http://127.0.0.1:8137/assets/hours-BCzLuDYx.js:1:31)\n    at I0 (http://127.0.0.1:8137/assets/index-Ci-eXIKx.js:49:77191)",
+      "capturedAt": "2026-12-10T22:05:02.399Z"
+    },
+    {
+      "ticket": "T-da477b4c4e42d4ed",
+      "release": "R1",
+      "entryKind": "R1",
+      "area": "hours",
+      "outletId": "songqiao",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/R1/",
+      "reproFlag": "hoursError",
+      "reproUrl": "http://127.0.0.1:8137/R1/?hoursError=1#/store/songqiao",
+      "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at Ul (http://127.0.0.1:8137/R1/assets/index-jU_J5h-6.js:49:52191)",
+      "capturedAt": "2026-12-10T22:05:03.225Z"
+    },
+    {
+      "ticket": "T-029b14eb77e7532d",
+      "release": "R2",
+      "entryKind": "root",
+      "area": "hours",
+      "outletId": "songqiao",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/",
+      "reproFlag": "hoursError",
+      "reproUrl": "http://127.0.0.1:8137/?hoursError=1#/store/songqiao",
+      "stack": "Error: [R2] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/assets/hours-ByceMnIT.js:1:365)\n    at U0 (http://127.0.0.1:8137/assets/index-Ci-eXIKx.js:49:76945)",
+      "capturedAt": "2026-12-10T22:05:04.020Z"
+    },
+    {
+      "ticket": "T-656105d9f477855b",
+      "release": "R2",
+      "entryKind": "directory",
+      "area": "hours",
+      "outletId": "hekou",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/directory/",
+      "reproFlag": "hoursError",
+      "reproUrl": "http://127.0.0.1:8137/directory/?hoursError=1#/store/hekou",
+      "stack": "Error: [R2] Directory schedule unavailable for outlet hekou\n    at a (http://127.0.0.1:8137/directory/assets/hours-ByceMnIT.js:1:365)\n    at U0 (http://127.0.0.1:8137/directory/assets/index-Ci-eXIKx.js:49:76945)",
+      "capturedAt": "2026-12-10T22:05:04.831Z"
+    },
+    {
+      "ticket": "T-e1c066c1fc7cafe4",
+      "release": "R2",
+      "entryKind": "R2",
+      "area": "print",
+      "outletId": "donggang",
+      "sequence": 1,
+      "issueState": "issued",
+      "entryPath": "/R2/",
+      "reproFlag": "printError",
+      "reproUrl": "http://127.0.0.1:8137/R2/?printError=1#/store/donggang",
+      "stack": "Error: [PRINT] 柜台打印资料暂时不可用\n    at t (http://127.0.0.1:8137/R2/assets/hours-BCzLuDYx.js:1:31)\n    at I0 (http://127.0.0.1:8137/R2/assets/index-Ci-eXIKx.js:49:77191)",
+      "capturedAt": "2026-12-10T22:05:05.666Z"
+    },
+    {
+      "ticket": "T-6fc2d3e2da14f066",
+      "release": "R2",
+      "entryKind": "root",
+      "area": "hours",
+      "outletId": "qingshi",
+      "sequence": 1,
+      "issueState": "pending",
+      "entryPath": "/",
+      "reproFlag": "hoursError",
+      "reproUrl": "http://127.0.0.1:8137/?hoursError=1#/store/qingshi",
+      "stack": "Error: [R2] Directory schedule unavailable for outlet qingshi\n    at a (http://127.0.0.1:8137/assets/hours-ByceMnIT.js:1:365)\n    at U0 (http://127.0.0.1:8137/assets/index-Ci-eXIKx.js:49:76945)",
+      "capturedAt": "2026-12-10T22:05:06.437Z"
+    }
+  ]
+}

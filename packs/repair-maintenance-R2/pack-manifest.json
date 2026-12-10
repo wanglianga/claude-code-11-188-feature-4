@@ -2,29 +2,33 @@
   "pack": "repair-maintenance-R2",
   "release": "R2",
   "editionLabel": "当前版",
-  "builtAt": "2026-12-10T18:44:48.528Z",
+  "builtAt": "2026-12-10T22:04:43.106Z",
   "repoRootHint": "构建机源码路径；映射按 src/ 相对路径归一化展示",
   "publicEntry": [
     "/",
     "/directory/",
     "/R2/"
   ],
+  "entryKinds": [
+    "root",
+    "directory",
+    "R2"
+  ],
   "sharedQueryModule": {
     "source": "src/catalog/query.ts",
-    "bytes": 4131,
-    "sha256": "5a8c52152d93e599be860accd041d30e6a108fab50daec3f9d8d73c07ed3149c",
-    "note": "两版共有查询模块（版次识别/哈希路由/二维码载荷/回执构造），已打包进 app-index chunk"
+    "bytes": 8611,
+    "sha256": "246d57be38973ab3f1f5360ba4b872fb61ff31ea03a4dc3e240590029809a8b8",
+    "note": "两版共有查询模块（版次识别/哈希路由/二维码载荷/公开回执构造），已打包进 app-index chunk"
   },
   "sharedOutletsData": {
     "source": "data/outlets.json",
-    "bytes": 787,
-    "sha256": "a50042910fa7b93dc12a172e7c38c181eb85e0e756c6bc61cd3305db13f843ae"
+    "bytes": 821,
+    "sha256": "34734736f0f40f1f08998b0f444215406cee4afa305bb203fa237e22096e6d84"
   },
   "editionHoursTable": {
     "source": "src/releases/r2/hours.ts",
     "data": "data/edition-hours.json",
     "throwLine": 15,
-    "errorId": "R2-hours-error",
     "marker": "[R2]"
   },
   "chunks": [
@@ -34,7 +38,7 @@
       "role": "两版共有的柜台打印模块",
       "jsChunk": "hours-BCzLuDYx.js",
       "mapFile": "maps/hours-BCzLuDYx.js.map",
-      "mapBytes": 687,
+      "mapBytes": 709,
       "sources": [
         "../../../src/print/hours.ts"
       ]
@@ -45,7 +49,7 @@
       "role": "R2 专属营业表（版次差异所在）",
       "jsChunk": "hours-ByceMnIT.js",
       "mapFile": "maps/hours-ByceMnIT.js.map",
-      "mapBytes": 1605,
+      "mapBytes": 1657,
       "sources": [
         "../../../src/releases/r2/hours.ts"
       ]
@@ -54,9 +58,9 @@
       "kind": "app-index",
       "module": "src/App.tsx",
       "role": "应用入口 + 两版共有查询模块（catalog/query.ts 已打包在内）",
-      "jsChunk": "assets/index-DK8Hk7qm.js",
-      "mapFile": "maps/index-DK8Hk7qm.js.map",
-      "mapBytes": 938785,
+      "jsChunk": "assets/index-Ci-eXIKx.js",
+      "mapFile": "maps/index-Ci-eXIKx.js.map",
+      "mapBytes": 953929,
       "sources": [
         "../../../node_modules/react/cjs/react-jsx-runtime.production.js",
         "../../../node_modules/react/jsx-runtime.js",
@@ -68,6 +72,7 @@
         "../../../node_modules/react-dom/index.js",
         "../../../node_modules/react-dom/cjs/react-dom-client.production.js",
         "../../../node_modules/react-dom/client.js",
+        "../../../src/shared/receipt-core.mjs",
         "../../../src/catalog/query.ts",
         "../../../src/generated/qr-codes-r2.ts",
         "../../../src/App.tsx",
